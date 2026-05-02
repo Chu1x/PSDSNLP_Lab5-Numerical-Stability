@@ -1,0 +1,57 @@
+stages:
+  explore:
+    cmd: python scripts/explore_data.py
+    deps:
+      - data/
+      - scripts/explore_data.py
+    outs:
+      - outputs/word_index.json
+
+  extract:
+    cmd: python scripts/extract_features.py
+    deps:
+      - data/
+      - outputs/word_index.json
+      - scripts/extract_features.py
+    params:
+      - params.yaml:
+          - model_name
+          - target_words
+    outs:
+      - outputs/embeddings_f64.npy
+
+  convert:
+    cmd: python scripts/convert_precision.py
+    deps:
+      - outputs/embeddings_f64.npy
+      - scripts/convert_precision.py
+    outs:
+      - outputs/embeddings_f32.npy
+      - outputs/embeddings_f16.npy
+      - outputs/embeddings_i8.npy
+      - outputs/quantization_params.json
+
+  distances:
+    cmd: python scripts/compute_distances.py
+    deps:
+      - outputs/embeddings_f64.npy
+      - outputs/embeddings_f32.npy
+      - outputs/embeddings_f16.npy
+      - outputs/embeddings_i8.npy
+      - outputs/quantization_params.json
+      - scripts/compute_distances.py
+    outs:
+      - outputs/results_table.csv
+      - outputs/timing.json
+      - outputs/storage.json
+
+  visualize:
+    cmd: python scripts/visualize.py
+    deps:
+      - outputs/results_table.csv
+      - scripts/visualize.py
+    outs:
+      - figures/fig1_distance_distributions.png
+      - figures/fig2_intra_inter_by_precision.png
+      - figures/fig3_ratio_by_precision.png
+      - figures/fig4_cost.png

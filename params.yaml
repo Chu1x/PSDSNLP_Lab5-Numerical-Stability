@@ -1,0 +1,5 @@
+model_name: facebook/wav2vec2-base
+target_words: []   # auto-filled by explore stage
+min_speakers: 5
+min_total_tokens: 10
+max_words: 8
