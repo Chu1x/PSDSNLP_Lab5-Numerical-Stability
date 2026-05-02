@@ -1,1 +1,16 @@
-/data
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+.ipynb_checkpoints/
+
+.vscode/
+.idea/
+
+data.zip
+ru-fr_interference (数据集)/
+data/
+__pycache__/
+.ipynb_checkpoints/
